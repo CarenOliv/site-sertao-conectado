@@ -6,12 +6,13 @@ import {
   ChevronDown, Trophy, Newspaper,
 } from "lucide-react";
 import { useState } from "react";
-import hero from "@/assets/hero-sertao.jpg";
+import hero from "@/assets/hero-sertao.png";
 import logoGpro from "@/assets/logo-gpro.jpg";
 import comunidade from "@/assets/hacka-participantes.jpg";
 import ebookCapa from "@/assets/ebook-capa.jpg";
 import hqCapa from "@/assets/hq-capa.jpg";
 import jince from "@/assets/jince-1.jpg";
+import gproYoutube from "@/assets/gpro-youtube.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -260,13 +261,14 @@ function HomePage() {
                 <Radio className="text-white/80" size={64} />
               </div>
               <div className="p-5">
+                {/* <img src={gproYoutube} alt="Canal GPRO no YouTube" className="w-full h-52 object-cover rounded-xl mb-4" loading="lazy"/> */}
                 <div className="text-xs font-semibold uppercase tracking-wider text-ocre">Podcast & Vídeos</div>
                 <h3 className="mt-2 text-base font-semibold">Canal GPRO no YouTube</h3>
                 <p className="mt-2 text-sm">Episódios do Podcast SerTão Conectado e tutoriais de configuração de equipamentos.</p>
               </div>
             </article>
           </div>
-        </div>
+        </div>  
       </section>
 
       {/* PREMIAÇÕES preview */}
