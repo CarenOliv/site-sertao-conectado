@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Trophy, Users, Mic } from "lucide-react";
-import hackaLogo from "@/assets/hacka-logo.jpg";
+import hackaLogo from "@/assets/hacka-logo.png";
 import hackaTrofeus from "@/assets/hacka-trofeus.jpg";
 import hackaParticipantes from "@/assets/hacka-participantes.jpg";
 import maker1 from "@/assets/sertao-maker-1.jpg";
@@ -34,7 +34,7 @@ function EventosPage() {
 
       {/* Hacka Sertão */}
       <section className="section-pad">
-        <div className="container-prose grid lg:grid-cols-2 gap-10 items-center">
+        <div className="container-prose">
           <div>
             <img src={hackaLogo} alt="Hacka Sertão" className="h-20 w-auto object-contain mb-5" loading="lazy" />
             <span className="eyebrow">Hackathon</span>
@@ -47,17 +47,17 @@ function EventosPage() {
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src={hackaParticipantes} alt="Participantes" className="rounded-xl object-cover aspect-square col-span-2" loading="lazy" />
-            <img src={hackaTrofeus} alt="Troféus do Hacka Sertão" className="rounded-xl object-cover aspect-square col-span-2" loading="lazy" />
+            <img src={hackaParticipantes} alt="Participantes" className="w-full h-72 rounded-xl object-cover" loading="lazy" />
+            <img src={hackaTrofeus} alt="Troféus do Hacka Sertão" className="rounded-xl object-cover" loading="lazy" />
           </div>
         </div>
-        <div className="container-prose mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
           {[
             { p: "1º lugar", c: "var(--ocre)" },
             { p: "2º lugar", c: "var(--conexao)" },
             { p: "3º lugar", c: "var(--petroleo)" },
           ].map((p) => (
-            <div key={p.p} className="card-soft p-6 text-center">
+            <div key={p.p} className="card-soft h-28 p-4 text-center" >
               <Trophy size={28} className="mx-auto mb-2" style={{ color: p.c }} />
               <div className="font-semibold text-petroleo">{p.p}</div>
               <div className="text-xs text-muted-foreground mt-1">Hacka Sertão</div>
@@ -70,7 +70,7 @@ function EventosPage() {
       <section className="section-pad bg-white border-y border-border">
         <div className="container-prose grid lg:grid-cols-2 gap-10 items-center">
           <div className="grid grid-cols-2 gap-3 order-last lg:order-first">
-            <img src={maker1} alt="Sertão Maker" className="rounded-xl object-cover aspect-[4/3] col-span-2" loading="lazy" />
+            <img src={maker1} alt="Sertão Maker" className="rounded-xl object-cover aspect-[4/3]" loading="lazy" />
             <img src={maker2} alt="Palestrante Sertão Maker" className="rounded-xl object-cover aspect-[4/3]" loading="lazy" />
             <img src={oficinaEquipe} alt="Equipe na oficina" className="rounded-xl object-cover aspect-[4/3]" loading="lazy" />
           </div>
@@ -90,7 +90,7 @@ function EventosPage() {
 
       {/* EJA + Cidadania */}
       <section className="section-pad">
-        <div className="container-prose grid md:grid-cols-2 gap-6">
+        <div className="container-prose grid gap-6">
           <article className="card-soft overflow-hidden">
             <img src={eja} alt="Alunos do EJA com certificados" className="w-full aspect-[16/10] object-cover" loading="lazy" />
             <div className="p-7">

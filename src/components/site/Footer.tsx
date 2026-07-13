@@ -23,7 +23,7 @@ export function Footer() {
       <div className="container-prose py-14 grid gap-10 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src={logo} alt="SerTão Conectado" className="h-12 w-12 rounded-lg object-cover" width={48} height={48} loading="lazy" />
+            <img src={logo} alt="SerTão Conectado" className="h-14 w-auto object-contain" width={256} height={56} />
             <div>
               <div className="font-display font-semibold text-white">SerTão Conectado</div>
               <div className="text-xs text-white/70">Núcleo de Redes Comunitárias</div>
@@ -50,9 +50,9 @@ export function Footer() {
             <MapPin size={16} className="mt-0.5 text-ocre shrink-0" />
             <span>IFSertãoPE — Campus Salgueiro<br />BR 232, Km 504, sentido Recife<br />Zona Rural, Petrolina/PE — 56300-000</span>
           </p>
-          <div className="mt-6 flex gap-3">
+          {/* <div className="mt-6 flex gap-3">
             <Link to="/contato" className="btn-primary !py-2 !px-4 text-xs">Fale conosco</Link>
-          </div>
+          </div> */}
         </div>
       </div>
 

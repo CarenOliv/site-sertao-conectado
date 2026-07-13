@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-sertao.jpg";
+import logo from "@/assets/logo-sertao.png";
 
 const links = [
   { to: "/", label: "Início" },
@@ -19,10 +19,10 @@ export function Header() {
     <header className="sticky top-0 z-50 backdrop-blur bg-[color-mix(in_oklab,var(--sertao-bg)_85%,transparent)] border-b border-[color-mix(in_oklab,var(--petroleo)_8%,transparent)]">
       <div className="container-prose flex items-center justify-between py-3">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="SerTão Conectado" className="h-10 w-10 rounded-lg object-cover" width={40} height={40} />
+          <img src={logo} alt="SerTão Conectado" className="h-14 w-auto object-contain" width={256} height={56} />
           <div className="leading-tight">
-            <div className="font-display font-semibold text-petroleo text-[15px]">SerTão Conectado</div>
-            <div className="text-[11px] text-muted-foreground">Núcleo de Redes Comunitárias</div>
+            {/* <div className="font-display font-semibold text-petroleo text-[15px]">SerTão Conectado</div>
+            <div className="text-[11px] text-muted-foreground">Núcleo de Redes Comunitárias</div> */}
           </div>
         </Link>
         <nav className="hidden lg:flex items-center gap-1">
@@ -38,7 +38,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link to="/contato" className="hidden lg:inline-flex btn-primary !py-2 !px-5 text-sm">Contato</Link>
+        {/* <Link to="/contato" className="hidden lg:inline-flex btn-primary !py-2 !px-5 text-sm">Contato</Link> */}
         <button onClick={() => setOpen(!open)} className="lg:hidden p-2 text-petroleo" aria-label="Menu">
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
