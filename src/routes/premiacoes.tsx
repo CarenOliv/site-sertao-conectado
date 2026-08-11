@@ -35,8 +35,23 @@ function PremiacoesPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img src={jince1} alt="Equipe com prêmio" className="rounded-xl object-cover aspect-square" loading="lazy" />
-            <img src={jince2} alt="Apresentação no evento" className="rounded-xl object-cover aspect-square" loading="lazy" />
+            <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-secondary">
+              <img
+                src={jince1}
+                alt="Equipe na JINCE/JID 2025"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-secondary">
+              <img
+                src={jince2}
+                alt="Equipe do SerTão Conectado na JINCE/JID 2025"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </section>

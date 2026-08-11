@@ -3,16 +3,16 @@ import { Layout } from "@/components/site/Layout";
 import {
   ArrowRight, Wifi, Users, GraduationCap, BookOpen,
   Radio, Compass, HeartHandshake, Sprout, Lightbulb, MapPin, Network,
-  ChevronDown, Trophy, Newspaper,
+  ChevronDown, Trophy, Newspaper, Youtube,
 } from "lucide-react";
 import { useState } from "react";
 import hero from "@/assets/hero-sertao.png";
 import logoGpro from "@/assets/logo-gpro.jpg";
 import comunidade from "@/assets/hacka-participantes.jpg";
-import ebookCapa from "@/assets/ebook-capa.jpg";
+import ebookCapa1 from "@/assets/capa ebook1.jpg";
+import ebookCapa2 from "@/assets/capa ebookPratica.jpg";
 import hqCapa from "@/assets/hq-capa.jpg";
 import jince from "@/assets/jince-1.jpg";
-import gproYoutube from "@/assets/gpro-youtube.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: "O projeto fornece internet?",
-    a: "O SerTão Conectado não é um provedor. Atuamos no fortalecimento de iniciativas comunitárias de conectividade, na formação tecnológica e na produção de conteúdos educativos que apoiam comunidades a estruturar suas próprias redes.",
+    a: "O SerTão Conectado não funciona como um provedor comercial de internet. Entre suas frentes de atuação está apoiar e levar a implantação de redes comunitárias em comunidades com acesso limitado à conectividade. Esse trabalho envolve diálogo e mobilização comunitária, análise das necessidades locais, planejamento da infraestrutura, instalação e configuração de equipamentos, além da capacitação dos moradores para participar da gestão e da manutenção da rede",
   },
   {
     q: "O que é conectividade significativa?",
@@ -73,15 +73,35 @@ const faqs = [
   },
   {
     q: "Como participar das atividades?",
-    a: "Acompanhe nosso Instagram @sertao__conectado e o canal do GPRO no YouTube. Oficinas, cursos e eventos são divulgados periodicamente, com inscrições abertas a estudantes, educadores e comunidades.",
+    a: "Acompanhe nosso Instagram @sertao__conectado e o canal do SerTão Conectado no YouTube. Oficinas, cursos e eventos são divulgados periodicamente, com inscrições abertas a estudantes, educadores e comunidades.",
   },
 ];
 
 const noticias = [
-  { tag: "Artigo", title: "Redes Comunitárias e inclusão digital no semiárido", desc: "Como modelos colaborativos de conectividade transformam territórios historicamente desatendidos." },
-  { tag: "Conceito", title: "Conectividade significativa: por que ela importa?", desc: "Para além do acesso: dispositivos, habilidades, qualidade e relevância dos conteúdos." },
-  { tag: "Técnico", title: "Como funcionam as Redes Comunitárias?", desc: "Topologias, equipamentos e governança — uma introdução prática para iniciantes." },
-  { tag: "Formação", title: "Formação tecnológica e autonomia comunitária", desc: "O papel da educação técnica no protagonismo das comunidades sobre suas redes." },
+  {
+    tag: "Manual",
+    title: "Manual de Redes Comunitárias",
+    desc: "Guia prático da APC voltado à criação, organização e fortalecimento de redes comunitárias.",
+    link: "https://www.apc.org/sites/default/files/manualredescomunitarias.pdf",
+  },
+  {
+    tag: "Estudo setorial",
+    title: "Redes comunitárias de Internet no Brasil",
+    desc: "Experiências de implantação e desafios enfrentados pelas redes comunitárias para promover a inclusão digital.",
+    link: "https://www.nic.br/publicacao/redes-comunitarias-de-internet-no-brasil/",
+  },
+  {
+    tag: "Kit de ferramentas",
+    title: "Community Network Do-It-Yourself Toolkit",
+    desc: "Etapas práticas da Internet Society para planejar, construir, implantar e manter uma rede comunitária.",
+    link: "https://www.internetsociety.org/resources/community-network-diy-toolkit/",
+  },
+  {
+    tag: "Estudo setorial",
+    title: "Conectividade significativa no Brasil",
+    desc: "Propostas para medição e um panorama das condições de conectividade da população brasileira.",
+    link: "https://cetic.br/media/docs/publicacoes/7/20240415183307/estudos_setoriais-conectividade_significativa.pdf",
+  },
 ];
 
 function HomePage() {
@@ -239,32 +259,56 @@ function HomePage() {
             </div>
             <Link to="/materiais" className="btn-ghost text-sm">Ver todos os materiais <ArrowRight size={16} /></Link>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <article className="card-soft overflow-hidden">
-              <img src={ebookCapa} alt="Capa do Ebook" className="w-full aspect-[3/4] object-cover" loading="lazy" />
-              <div className="p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-ocre">Ebook</div>
-                <h3 className="mt-2 text-base font-semibold">Internet Comunitária na Prática</h3>
-                <p className="mt-2 text-sm">Planejamento, instalação e configuração de equipamentos de internet.</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article className="card-soft overflow-hidden flex flex-col">
+              <div className="w-full aspect-[16/10] bg-white flex items-center justify-center overflow-hidden border-b border-border">
+                <img src={ebookCapa1} alt="Capa do e-book sobre mobilização, gestão, organização e aspectos legais" className="w-full h-full object-contain" loading="lazy" />
+              </div>
+              <div className="p-5 flex flex-col flex-1">
+                <div className="text-xs font-semibold uppercase tracking-wider text-ocre">E-book</div>
+                <h3 className="mt-2 text-base font-semibold">Mobilização, Gestão, Organização e Aspectos Legais</h3>
+                <p className="mt-2 text-sm">Guia para mobilizar comunidades, organizar a gestão e compreender os aspectos legais de uma rede comunitária.</p>
               </div>
             </article>
-            <article className="card-soft overflow-hidden">
-              <img src={hqCapa} alt="Capa da HQ" className="w-full aspect-[3/4] object-cover" loading="lazy" />
-              <div className="p-5">
+
+            <article className="card-soft overflow-hidden flex flex-col">
+              <div className="w-full aspect-[16/10] bg-white flex items-center justify-center overflow-hidden border-b border-border">
+                <img src={ebookCapa2} alt="Capa do e-book sobre configuração de equipamentos Ubiquiti e MikroTik" className="w-full h-full object-contain" loading="lazy" />
+              </div>
+              <div className="p-5 flex flex-col flex-1">
+                <div className="text-xs font-semibold uppercase tracking-wider text-ocre">E-book</div>
+                <h3 className="mt-2 text-base font-semibold">Configuração de Equipamentos Ubiquiti e MikroTik</h3>
+                <p className="mt-2 text-sm">Guia prático para configurar equipamentos utilizados em redes comunitárias.</p>
+              </div>
+            </article>
+
+            <article className="card-soft overflow-hidden flex flex-col">
+              <div className="w-full aspect-[16/10] bg-white flex items-center justify-center overflow-hidden border-b border-border">
+                <img src={hqCapa} alt="Capa da HQ Redes Comunitárias de Internet" className="w-full h-full object-contain" loading="lazy" />
+              </div>
+              <div className="p-5 flex flex-col flex-1">
                 <div className="text-xs font-semibold uppercase tracking-wider text-ocre">HQ educativa</div>
                 <h3 className="mt-2 text-base font-semibold">Redes Comunitárias de Internet</h3>
                 <p className="mt-2 text-sm">Produzida em parceria com a ANATEL para auxiliar comunidades na construção de redes.</p>
               </div>
             </article>
+
             <article className="card-soft overflow-hidden flex flex-col">
-              <div className="aspect-[3/4] bg-gradient-to-br from-petroleo to-conexao flex items-center justify-center">
-                <Radio className="text-white/80" size={64} />
+              <div className="w-full aspect-[16/10] bg-gradient-to-br from-petroleo to-conexao flex items-center justify-center">
+                <Youtube className="text-white/85" size={54} />
               </div>
-              <div className="p-5">
-                {/* <img src={gproYoutube} alt="Canal GPRO no YouTube" className="w-full h-52 object-cover rounded-xl mb-4" loading="lazy"/> */}
-                <div className="text-xs font-semibold uppercase tracking-wider text-ocre">Podcast & Vídeos</div>
-                <h3 className="mt-2 text-base font-semibold">Canal GPRO no YouTube</h3>
-                <p className="mt-2 text-sm">Episódios do Podcast SerTão Conectado e tutoriais de configuração de equipamentos.</p>
+              <div className="p-5 flex flex-col flex-1">
+                <div className="text-xs font-semibold uppercase tracking-wider text-ocre">Playlist de vídeos</div>
+                <h3 className="mt-2 text-base font-semibold">Configuração de equipamentos</h3>
+                <p className="mt-2 text-sm">Tutoriais práticos sobre a configuração de equipamentos usados em redes comunitárias.</p>
+                <a
+                  href="https://www.youtube.com/watch?v=r2WpRytoBPk&list=PLEcpNK9oe1EU"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-conexao hover:underline"
+                >
+                  Assistir à playlist <ArrowRight size={15} />
+                </a>
               </div>
             </article>
           </div>
@@ -310,22 +354,36 @@ function HomePage() {
         <div className="container-prose">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div className="max-w-xl">
-              <span className="eyebrow">Blog e notícias</span>
-              <h2 className="mt-4 text-3xl md:text-4xl font-bold">Últimas publicações</h2>
+              <span className="eyebrow">Blog</span>
+              <h2 className="mt-4 text-3xl md:text-4xl font-bold">Leituras sobre redes comunitárias</h2>
             </div>
             <Link to="/blog" className="btn-ghost text-sm">Ver tudo <ArrowRight size={16} /></Link>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {noticias.map((n) => (
-              <article key={n.title} className="card-soft p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-conexao mb-3">
-                  <Newspaper size={14} /> {n.tag}
-                </div>
-                <h3 className="text-base font-semibold leading-snug">{n.title}</h3>
-                <p className="mt-2 text-sm">{n.desc}</p>
-              </article>
-            ))}
-          </div>
+          {noticias.map((noticia) => (
+            <a
+              key={noticia.title}
+              href={noticia.link}
+              target="_blank"
+              rel="noreferrer"
+              className="card-soft p-6 block transition-transform hover:-translate-y-1"
+              aria-label={`Acessar ${noticia.title}`}
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-conexao mb-3">
+                <Newspaper size={14} aria-hidden="true" />
+                {noticia.tag}
+              </div>
+
+              <h3 className="text-base font-semibold leading-snug">
+                {noticia.title}
+              </h3>
+
+              <p className="mt-2 text-sm">
+                {noticia.desc}
+              </p>
+            </a>
+          ))}
+        </div>
         </div>
       </section>
 

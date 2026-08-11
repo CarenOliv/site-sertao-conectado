@@ -37,9 +37,17 @@ export function Footer() {
         <div>
           <h4 className="text-white font-display text-sm uppercase tracking-wider mb-4">Contato</h4>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-start gap-2"><Mail size={16} className="mt-0.5 text-ocre" /> <span>contato@sertaoconectado.org</span></li>
+            <li className="flex items-start gap-2">
+              <Mail size={16} className="mt-0.5 text-ocre shrink-0" />
+              <a
+                href="mailto:contato.sertaoconectado@gmail.com"
+                className="hover:text-ocre break-all"
+              >
+                contato.sertaoconectado@gmail.com
+              </a>
+            </li>
             <li className="flex items-start gap-2"><Instagram size={16} className="mt-0.5 text-ocre" /> <a href="https://www.instagram.com/sertao__conectado" target="_blank" rel="noreferrer" className="hover:text-ocre">@sertao__conectado</a></li>
-            <li className="flex items-start gap-2"><Youtube size={16} className="mt-0.5 text-ocre" /> <a href="https://www.youtube.com/@gprolab" target="_blank" rel="noreferrer" className="hover:text-ocre">YouTube GPRO</a></li>
+            <li className="flex items-start gap-2"><Youtube size={16} className="mt-0.5 text-ocre" /> <a href="https://www.youtube.com/@sertao_conectado" target="_blank" rel="noreferrer" className="hover:text-ocre">Canal do SerTão Conectado</a></li>
             <li className="flex items-start gap-2"><ExternalLink size={16} className="mt-0.5 text-ocre" /> <a href="https://www.gprolab.org/" target="_blank" rel="noreferrer" className="hover:text-ocre">gprolab.org</a></li>
           </ul>
         </div>
@@ -48,7 +56,13 @@ export function Footer() {
           <h4 className="text-white font-display text-sm uppercase tracking-wider mb-4">Localização</h4>
           <p className="flex items-start gap-2 text-sm text-white/85">
             <MapPin size={16} className="mt-0.5 text-ocre shrink-0" />
-            <span>IFSertãoPE — Campus Salgueiro<br />BR 232, Km 504, sentido Recife<br />Zona Rural, Petrolina/PE — 56300-000</span>
+            <span>
+              IFSertãoPE — Campus Salgueiro
+              <br />
+              BR-232, Km 504, sentido Recife
+              <br />
+              Zona Rural — Salgueiro/PE — CEP 56000-000
+            </span>
           </p>
           {/* <div className="mt-6 flex gap-3">
             <Link to="/contato" className="btn-primary !py-2 !px-4 text-xs">Fale conosco</Link>
@@ -72,7 +86,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-prose py-5 text-xs text-white/60 flex flex-wrap items-center justify-between gap-2">
           <span>© 2026 SerTão Conectado. Todos os direitos reservados.</span>
-          <span>Feito no Sertão Pernambucano.</span>
+          
         </div>
       </div>
     </footer>
